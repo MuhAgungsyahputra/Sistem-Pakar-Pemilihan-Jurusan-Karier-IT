@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk • Sistem Pakar Pemilihan Jurusan & Karier IT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="auth-body">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <main class="auth-wrapper" id="authContainer">
+        <div class="auth-shell">
+            <!-- PANEL KIRI: BRANDING & INFORMASI SISTEM -->
+            <aside class="auth-showcase">
+                <div>
+                    <div class="hero-pill">
+                        <span class="pulse-dot"></span>
+                        <span>AI Expert System • v2.0</span>
+                    </div>
+                    <h1>Sistem Pakar Jurusan & Karier IT</h1>
+                    <p class="auth-desc">
+                        Platform pendukung keputusan bagi siswa SMA/SMK dan Guru BK untuk memetakan potensi
+                        program studi kuliah serta jalur karier teknologi informasi secara objektif.
+                    </p>
+
+                    <ul class="feature-checklist">
+                        <li>
+                            <span class="check-circle">✓</span>
+                            <div>
+                                <strong>Inferensi Forward Chaining & CF</strong>
+                                <span>Perhitungan tingkat keyakinan pakar berbasis nilai, minat, dan gaya
+                                    belajar.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-circle">✓</span>
+                            <div>
+                                <strong>Profil & Riwayat Tersimpan</strong>
+                                <span>Setiap hasil analisis otomatis tersimpan pada akun masing-masing pengguna.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-circle">✓</span>
+                            <div>
+                                <strong>Laporan Siap Cetak (PDF)</strong>
+                                <span>Unduh atau cetak hasil rekomendasi untuk bahan konsultasi akademik.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="showcase-footer">
+                    <span>Metode: Forward Chaining & Certainty Factor</span>
+                </div>
+            </aside>
+
+            <!-- PANEL KANAN: FORM LOGIN & REGISTER -->
+            <section class="auth-form-panel">
+                <!-- Tab Switcher -->
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab is-active" data-tab="loginTab">Masuk Akun</button>
+                    <button type="button" class="auth-tab" data-tab="registerTab">Daftar Baru</button>
+                </div>
+
+                <!-- Notifikasi Alert -->
+                <div id="authAlert" class="auth-alert hidden" role="alert"></div>
+
+                <!-- FORM 1: LOGIN -->
+                <form id="loginForm" class="auth-form">
+                    <div class="auth-heading">
+                        <h2>Selamat Datang Kembali</h2>
+                        <p>Masuk menggunakan akun Siswa atau Guru BK Anda.</p>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="nama@sekolah.sch.id" required />
+                    </div>
+
+                    <div class="input-field">
+                        <label for="loginPassword">Kata Sandi</label>
+                        <div class="password-box">
+                            <input type="password" id="loginPassword" placeholder="Masukkan kata sandi..." required />
+                            <button type="button" class="toggle-pass" data-target="loginPassword"
+                                aria-label="Tampilkan sandi">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="auth-options">
+                        <label class="remember-check">
+                            <input type="checkbox" id="rememberMe" checked />
+                            <span>Ingat sesi masuk saya</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-cta">
+                        <span>Masuk ke Sistem Pakar</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </button>
+
+                    <!-- Login Cepat Akun Demo -->
+                    <div class="demo-divider">
+                        <span>atau coba langsung dengan akun demo</span>
+                    </div>
+
+                    <div class="demo-grid">
+                        <button type="button" class="btn-demo" id="demoSiswaBtn">
+                            <strong>Demo Siswa</strong>
+                            <span>siswa@pakarit.id</span>
+                        </button>
+                        <button type="button" class="btn-demo" id="demoGuruBtn">
+                            <strong>Demo Guru BK</strong>
+                            <span>bk@pakarit.id</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- FORM 2: REGISTER -->
+                <form id="registerForm" class="auth-form hidden">
+                    <div class="auth-heading">
+                        <h2>Buat Akun Baru</h2>
+                        <p>Daftarkan akun untuk menyimpan hasil rekomendasi karier IT.</p>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="regNama">Nama Lengkap</label>
+                        <input type="text" id="regNama" placeholder="Contoh: Raka Pratama" required />
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-field">
+                            <label for="regRole">Peran Pengguna</label>
+                            <select id="regRole">
+                                <option value="Siswa">Siswa SMA / SMK</option>
+                                <option value="Guru BK">Guru BK / Konselor</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="regJenjang">Jenjang</label>
+                            <select id="regJenjang">
+                                <option value="SMA">SMA</option>
+                                <option value="SMK">SMK</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="regEmail">Alamat Email</label>
+                        <input type="email" id="regEmail" placeholder="nama@email.com" required />
+                    </div>
+
+                    <div class="input-field">
+                        <label for="regPassword">Kata Sandi (Minimal 6 karakter)</label>
+                        <div class="password-box">
+                            <input type="password" id="regPassword" minlength="6" placeholder="Buat kata sandi..."
+                                required />
+                            <button type="button" class="toggle-pass" data-target="regPassword"
+                                aria-label="Tampilkan sandi">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-cta">
+                        <span>Daftar & Masuk Sekarang</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

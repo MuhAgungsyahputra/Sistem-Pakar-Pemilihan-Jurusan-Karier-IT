@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Pakar Pemilihan Jurusan & Karier IT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <header class="hero-header">
+        <div class="container">
+            <!-- NAVBAR USER LOGIN -->
+            <nav class="user-navbar">
+                <div class="hero-pill">
+                    <span class="pulse-dot"></span>
+                    <span>AI Expert System • Forward Chaining & CF</span>
+                </div>
+
+                <div class="user-chip">
+                    <div id="userAvatar" class="user-avatar">U</div>
+                    <div class="user-meta">
+                        <strong id="userDisplayName">Pengguna</strong>
+                        <span id="userDisplayRole">Siswa</span>
+                    </div>
+                    <button type="button" id="btnLogout" class="btn-logout" title="Keluar dari akun">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </nav>
+
+            <h1>Rekomendasi Jurusan Kuliah & Peminatan Karier IT</h1>
+            <p>
+                Analisis kecocokan program studi dan jalur karier teknologi informasi untuk siswa SMA/SMK
+                berdasarkan performa akademik, minat bidang, dan gaya belajar.
+            </p>
+        </div>
+    </header>
+
+    <main class="container main-stack">
+        <!-- FORMULIR INPUT -->
+        <section class="glass-card">
+            <div class="card-topbar">
+                <div>
+                    <h2>Profil & Asesmen Siswa</h2>
+                    <p class="muted-text">Lengkapi empat tahapan data di bawah ini untuk memulai inferensi pakar.</p>
+                </div>
+                <div class="action-group">
+                    <button type="button" id="btnSample" class="btn btn-soft">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M12 3v3m6.36-.36-2.12 2.12M21 12h-3m.36 6.36-2.12-2.12M12 21v-3m-6.36.36 2.12-2.12M3 12h3m-.36-6.36 2.12 2.12" />
+                        </svg>
+                        Isi Contoh Data
+                    </button>
+                    <button type="button" id="btnReset" class="btn btn-ghost">Reset</button>
+                </div>
+            </div>
+
+            <form id="expertForm">
+                <!-- STEP 01: IDENTITAS -->
+                <div class="step-block">
+                    <div class="step-header">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h3>Identitas Siswa</h3>
+                            <p>Informasi dasar peserta didik</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-field">
+                            <label for="namaSiswa">Nama Lengkap</label>
+                            <input type="text" id="namaSiswa" placeholder="Masukkan nama lengkap siswa..." required />
+                        </div>
+                        <div class="input-field">
+                            <label for="jenjangSekolah">Jenjang Pendidikan</label>
+                            <div class="select-wrapper">
+                                <select id="jenjangSekolah">
+                                    <option value="SMA">SMA (IPA / IPS / Kurikulum Merdeka)</option>
+                                    <option value="SMK">SMK (RPL / TKJ / DKV / Umum)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 02: NILAI MATA PELAJARAN -->
+                <div class="step-block">
+                    <div class="step-header">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h3>Nilai Rata-Rata Mata Pelajaran</h3>
+                            <p>Masukkan nilai rapor pada rentang 0 – 100</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-field">
+                            <div class="label-row">
+                                <label for="nilaiMatematika">Matematika</label>
+                                <span id="badgeMatematika" class="grade-pill">0 – 100</span>
+                            </div>
+                            <input type="number" id="nilaiMatematika" min="0" max="100" step="0.1"
+                                placeholder="Contoh: 88" required />
+                        </div>
+
+                        <div class="input-field">
+                            <div class="label-row">
+                                <label for="nilaiInformatika">Informatika / TIK / Produktif IT</label>
+                                <span id="badgeInformatika" class="grade-pill">0 – 100</span>
+                            </div>
+                            <input type="number" id="nilaiInformatika" min="0" max="100" step="0.1"
+                                placeholder="Contoh: 92" required />
+                        </div>
+
+                        <div class="input-field">
+                            <div class="label-row">
+                                <label for="nilaiInggris">Bahasa Inggris</label>
+                                <span id="badgeInggris" class="grade-pill">0 – 100</span>
+                            </div>
+                            <input type="number" id="nilaiInggris" min="0" max="100" step="0.1" placeholder="Contoh: 85"
+                                required />
+                        </div>
+
+                        <div class="input-field">
+                            <div class="label-row">
+                                <label for="nilaiSeni">Seni Budaya / Desain Grafis</label>
+                                <span id="badgeSeni" class="grade-pill">0 – 100</span>
+                            </div>
+                            <input type="number" id="nilaiSeni" min="0" max="100" step="0.1" placeholder="Contoh: 80"
+                                required />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 03: TINGKAT MINAT -->
+                <div class="step-block">
+                    <div class="step-header">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h3>Tingkat Minat Bidang IT</h3>
+                            <p>Geser atau klik angka skala 1 (Sangat Tidak Minat) hingga 5 (Sangat Minat)</p>
+                        </div>
+                    </div>
+
+                    <div class="slider-stack">
+                        <div class="slider-card">
+                            <div class="slider-top">
+                                <label for="minatCoding">Membuat aplikasi, logika pemrograman, dan menulis kode</label>
+                                <span id="labelMinatCoding" class="interest-pill">3 • Cukup Minat</span>
+                            </div>
+                            <input type="range" id="minatCoding" class="modern-range" min="1" max="5" value="3" />
+                            <div class="range-ticks" data-target="minatCoding">
+                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                            </div>
+                        </div>
+
+                        <div class="slider-card">
+                            <div class="slider-top">
+                                <label for="minatData">Mengolah angka, statistik, dan mencari pola dari data</label>
+                                <span id="labelMinatData" class="interest-pill">3 • Cukup Minat</span>
+                            </div>
+                            <input type="range" id="minatData" class="modern-range" min="1" max="5" value="3" />
+                            <div class="range-ticks" data-target="minatData">
+                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                            </div>
+                        </div>
+
+                        <div class="slider-card">
+                            <div class="slider-top">
+                                <label for="minatSecurity">Keamanan jaringan, proteksi sistem, dan investigasi
+                                    siber</label>
+                                <span id="labelMinatSecurity" class="interest-pill">3 • Cukup Minat</span>
+                            </div>
+                            <input type="range" id="minatSecurity" class="modern-range" min="1" max="5" value="3" />
+                            <div class="range-ticks" data-target="minatSecurity">
+                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                            </div>
+                        </div>
+
+                        <div class="slider-card">
+                            <div class="slider-top">
+                                <label for="minatDesain">Merancang tampilan visual, warna, dan kenyamanan
+                                    pengguna</label>
+                                <span id="labelMinatDesain" class="interest-pill">3 • Cukup Minat</span>
+                            </div>
+                            <input type="range" id="minatDesain" class="modern-range" min="1" max="5" value="3" />
+                            <div class="range-ticks" data-target="minatDesain">
+                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 04: GAYA BELAJAR -->
+                <div class="step-block">
+                    <div class="step-header">
+                        <span class="step-number">04</span>
+                        <div>
+                            <h3>Gaya Belajar yang Paling Sesuai</h3>
+                            <p>Pilih satu pendekatan belajar yang paling nyaman bagi Anda</p>
+                        </div>
+                    </div>
+
+                    <div class="choice-grid">
+                        <label class="choice-card is-selected">
+                            <input type="radio" name="gayaBelajar" value="kinestetik" checked />
+                            <div class="choice-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6" />
+                                    <polyline points="8 6 2 12 8 18" />
+                                </svg>
+                            </div>
+                            <div class="choice-body">
+                                <strong>Praktik Langsung (Kinestetik)</strong>
+                                <span>Suka mencoba langsung, trial & error, dan membangun proyek nyata.</span>
+                            </div>
+                            <span class="check-indicator">✓</span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="radio" name="gayaBelajar" value="analitis" />
+                            <div class="choice-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="20" x2="18" y2="10" />
+                                    <line x1="12" y1="20" x2="12" y2="4" />
+                                    <line x1="6" y1="20" x2="6" y2="14" />
+                                </svg>
+                            </div>
+                            <div class="choice-body">
+                                <strong>Analitis & Konseptual</strong>
+                                <span>Suka membaca pola, rumus matematika, dan studi kasus mendalam.</span>
+                            </div>
+                            <span class="check-indicator">✓</span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="radio" name="gayaBelajar" value="investigatif" />
+                            <div class="choice-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg>
+                            </div>
+                            <div class="choice-body">
+                                <strong>Eksploratif & Investigatif</strong>
+                                <span>Suka membongkar cara kerja sistem dan mencari celah keamanan.</span>
+                            </div>
+                            <span class="check-indicator">✓</span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="radio" name="gayaBelajar" value="visual" />
+                            <div class="choice-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="13.5" cy="6.5" r=".5" />
+                                    <circle cx="17.5" cy="10.5" r=".5" />
+                                    <circle cx="8.5" cy="7.5" r=".5" />
+                                    <circle cx="6.5" cy="12.5" r=".5" />
+                                    <path
+                                        d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                                </svg>
+                            </div>
+                            <div class="choice-body">
+                                <strong>Visual & Empatik</strong>
+                                <span>Peka terhadap tata letak, estetika warna, dan perilaku pengguna.</span>
+                            </div>
+                            <span class="check-indicator">✓</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-cta">
+                    <span>Proses Analisis Sistem Pakar</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- HASIL INFERENSI -->
+        <section id="resultSection" class="glass-card hidden">
+            <div class="card-topbar">
+                <div>
+                    <h2>Hasil Rekomendasi Sistem Pakar</h2>
+                    <p id="resultStudentInfo" class="muted-text"></p>
+                </div>
+                <button type="button" id="btnPrint" class="btn btn-soft">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9" />
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                        <rect x="6" y="14" width="12" height="8" />
+                    </svg>
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+
+            <!-- Spotlight Rekomendasi Utama -->
+            <div id="topRecommendation" class="spotlight-card"></div>
+
+            <!-- Grafik Peringkat Semua Jalur -->
+            <div class="ranking-section">
+                <h3 class="sub-heading">Perbandingan Tingkat Kecocokan Seluruh Jalur Karier</h3>
+                <div id="allRecommendations" class="ranking-grid"></div>
+            </div>
+
+            <!-- Transparansi Perhitungan CF -->
+            <details class="cf-accordion">
+                <summary>
+                    <span>Transparansi Mesin Inferensi: Rincian Perhitungan Certainty Factor</span>
+                    <span class="chevron">▾</span>
+                </summary>
+                <div class="table-scroll">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Kriteria / Gejala</th>
+                                <th>CF Pakar</th>
+                                <th>CF User</th>
+                                <th>CF Gejala</th>
+                                <th>CF Kumulatif</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cfBreakdownBody"></tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
+
+        <!-- RIWAYAT ANALISIS AKUN -->
+        <section id="historySection" class="glass-card hidden">
+            <div class="card-topbar">
+                <div>
+                    <h2>Riwayat Analisis Tersimpan</h2>
+                    <p class="muted-text">Daftar hasil konsultasi yang pernah dilakukan pada akun ini.</p>
+                </div>
+                <button type="button" id="btnClearHistory" class="btn btn-ghost">Hapus Riwayat</button>
+            </div>
+            <div id="historyList" class="history-grid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Sistem Pakar Pemilihan Jurusan Kuliah & Peminatan Karier IT • Forward Chaining & Certainty Factor</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="knowledge_base.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
